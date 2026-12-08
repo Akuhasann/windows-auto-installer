@@ -107,6 +107,19 @@ function Install-WinRAR {
     Write-Host "Cleaning up..."
     Remove-Item $file -Force
 }
+
+function Install-AnyDesk {
+    $file = Join-Path $PSScriptRoot "apps\anydesk-5-5-3.exe"
+
+    if (-not (Test-Path $file)) {
+        Write-Error "AnyDesk installer not found: $file"
+        return
+    }
+
+    Write-Host "Starting AnyDesk installer..."
+    Start-Process $file -Wait
+}
+
 function Open-Drive {
 
     $url = "https://drive.google.com/drive/folders/1larcYLCHDAJNKEsDC0L2jVfd_xcJEcCc?usp=drive_link"
@@ -453,33 +466,29 @@ function Install-Office2010 {
     cd $originalLocation
 }
 do {
+    Clear-Host
+    $Host.UI.RawUI.BackgroundColor = 'Black'
+    $Host.UI.RawUI.ForegroundColor = 'Gray'
+    Clear-Host
 
-Clear-Host
+    Write-Host "                    WINDOWS AUTO INSTALLER" -ForegroundColor Cyan
+    Write-Host "--------------------------------------------------------------" -ForegroundColor DarkGray
+    Write-Host "Apps" -ForegroundColor Green
+    Write-Host "  [1] Google Chrome           [2] Mozilla Firefox" -ForegroundColor Gray
+    Write-Host "  [3] Adobe Reader 9          [4] 7-Zip" -ForegroundColor Gray
+    Write-Host "  [5] WinRAR                  [6] Install semua" -ForegroundColor Gray
+    Write-Host "  [7] AnyDesk 5.5.3           [8] Office 2010" -ForegroundColor Gray
+    Write-Host "--------------------------------------------------------------" -ForegroundColor DarkGray
+    Write-Host "Tools" -ForegroundColor Green
+    Write-Host "  [9] Google Drive           [10] Matikan Update Windows" -ForegroundColor Gray
+    Write-Host " [11] Matikan Hotspot        [12] Clear Sampah" -ForegroundColor Gray
+    Write-Host " [13] Optimasi Servis        [14] Uninstall Edge" -ForegroundColor Gray
+    Write-Host " [15] Aktivasi Windows       [16] Aktivasi Office" -ForegroundColor Gray
+    Write-Host "--------------------------------------------------------------" -ForegroundColor DarkGray
+    Write-Host "  [0] Keluar" -ForegroundColor Green
+    Write-Host ""
 
-Write-Host "====================================="
-Write-Host " WINDOWS AUTO INSTALLER"
-Write-Host "====================================="
-Write-Host ""
-
-Write-Host "1. Install Google Chrome"
-Write-Host "2. Install Mozilla Firefox"
-Write-Host "3. Install Adobe Reader 9"
-Write-Host "4. Install 7-Zip"
-Write-Host "5. Install WinRAR"
-Write-Host "6. Install Semua"
-Write-Host "7. Download dari Google Drive"
-Write-Host "8. Matikan Update Windows"
-Write-Host "9. Matikan Hostpot"
-Write-Host "10. Clear Sampah"
-Write-Host "11. Optimasi Servis"
-Write-Host "12. Uninstall Edge"
-Write-Host "13. Aktivasi Windows"
-Write-Host "14. Aktivasi Office"
-Write-Host "15. Install Office 2010"
-Write-Host "0. Exit"
-Write-Host ""
-
-$choice = Read-Host "Pilih nomor"
+    $choice = Read-Host "Pilih nomor [0-16]"
 
 switch ($choice) {
 
@@ -501,23 +510,25 @@ switch ($choice) {
         Install-WinRAR
     }
 
-    "7" { Open-Drive }
+    "7" { Install-AnyDesk }
 
-    "8" { Run-BatTool }
-    
-    "9" { Run-stopHotspot }
+    "8" { Install-Office2010 }
 
-    "10" { Run-clearsampah }
+    "9" { Open-Drive }
 
-    "11" { Run-optimasiservis }
+    "10" { Run-BatTool }
 
-    "12" { Run-uninstalledge }
+    "11" { Run-stopHotspot }
 
-    "13" { Run-WindowsModule }
+    "12" { Run-clearsampah }
 
-    "14" { Run-OfficeModule }
+    "13" { Run-optimasiservis }
 
-    "15" { Install-Office2010 }
+    "14" { Run-uninstalledge }
+
+    "15" { Run-WindowsModule }
+
+    "16" { Run-OfficeModule }
 
     "0" {
         Write-Host "Keluar dari installer..."
