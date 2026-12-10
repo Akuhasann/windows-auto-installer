@@ -159,13 +159,20 @@ function Install-WinRAR {
 }
 
 function Install-AnyDesk {
-    $file = Join-Path $PSScriptRoot "apps\anydesk-5-5-3.exe"
+    $url = "https://raw.githubusercontent.com/Akuhasann/windows-auto-installer/main/apps/anydesk-5-5-3.exe"
+    $file = Join-Path $env:USERPROFILE "Downloads\AnyDesk-5.5.3.exe"
 
-    if (-not (Test-Path $file)) {
-        Write-Error "AnyDesk installer not found: $file"
+    try {
+        Invoke-WebRequest -Uri $url -OutFile $file -ErrorAction Stop
+        if (-not (Test-Path $file) -or (Get-Item $file).Length -eq 0) {
+            throw "Downloaded installer is missing or empty: $file"
+        }
+    } catch {
+        Write-Error "Failed to download AnyDesk installer: $_"
         return
     }
 
+    Write-Host "AnyDesk installer saved to: $file" -ForegroundColor Green
     Write-Host "Starting AnyDesk installer..."
     Start-Process $file -Wait
 }
