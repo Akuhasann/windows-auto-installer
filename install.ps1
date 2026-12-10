@@ -51,12 +51,7 @@ function Install-Chrome {
 function Install-FullPageShot {
     $installerRoot = if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { (Get-Location).Path } else { $PSScriptRoot }
     $source = Join-Path $installerRoot "apps\FullPageShot"
-    $localAppData = [Environment]::GetFolderPath('LocalApplicationData')
-    if ([string]::IsNullOrWhiteSpace($localAppData)) {
-        Write-Error "Local AppData folder not found."
-        return
-    }
-    $destination = Join-Path $localAppData "FullPageShot"
+    $destination = "C:\FullPageShot"
 
     $downloadedSource = $false
     if (-not (Test-Path (Join-Path $source "manifest.json"))) {
