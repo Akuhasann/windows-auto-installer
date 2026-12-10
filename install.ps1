@@ -49,8 +49,14 @@ function Install-Chrome {
 }
 
 function Install-FullPageShot {
-    $source = Join-Path $PSScriptRoot "apps\FullPageShot"
-    $destination = Join-Path $env:LOCALAPPDATA "FullPageShot"
+    $installerRoot = if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { (Get-Location).Path } else { $PSScriptRoot }
+    $source = Join-Path $installerRoot "apps\FullPageShot"
+    $localAppData = [Environment]::GetFolderPath('LocalApplicationData')
+    if ([string]::IsNullOrWhiteSpace($localAppData)) {
+        Write-Error "Local AppData folder not found."
+        return
+    }
+    $destination = Join-Path $localAppData "FullPageShot"
 
     if (-not (Test-Path (Join-Path $source "manifest.json"))) {
         Write-Error "Chrome extension source not found: $source"
