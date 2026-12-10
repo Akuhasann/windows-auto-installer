@@ -79,8 +79,23 @@ function Install-FullPageShot {
     Copy-Item $source $destination -Recurse -Force
     if ($downloadedSource) { Remove-Item $source -Recurse -Force }
     Write-Host "Extension disalin ke: $destination" -ForegroundColor Green
-    Write-Host "Di Chrome: aktifkan Developer mode > Load unpacked > pilih folder tersebut." -ForegroundColor Yellow
-    Start-Process -FilePath "chrome.exe" -ArgumentList "--profile-directory=Default", "chrome://extensions/"
+    Write-Host "Untuk memasang: buka chrome://extensions/, aktifkan Developer mode, klik Load unpacked, lalu pilih folder tersebut." -ForegroundColor Yellow
+
+    $chromePath = @(
+        "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+        "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
+        "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
+    ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if (-not $chromePath) {
+        foreach ($key in @("HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe", "HKLM:\Software\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe")) {
+            if (Test-Path $key) { $chromePath = (Get-Item $key).GetValue(""); if ($chromePath -and (Test-Path $chromePath)) { break } }
+        }
+    }
+    if (-not $chromePath) {
+        Write-Error "Google Chrome executable not found. Extension is saved at $destination"
+        return
+    }
+    Start-Process -FilePath $chromePath -ArgumentList '--profile-directory=Default'
 }
 
 function Install-Firefox {
