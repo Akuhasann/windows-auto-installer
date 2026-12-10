@@ -58,12 +58,31 @@ function Install-FullPageShot {
     }
     $destination = Join-Path $localAppData "FullPageShot"
 
+    $downloadedSource = $false
+    if (-not (Test-Path (Join-Path $source "manifest.json"))) {
+        $source = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+        $downloadedSource = $true
+        $files = @("README.md", "background.js", "content.js", "icons/icon16.png", "icons/icon48.png", "icons/icon128.png", "manifest.json", "offscreen.html", "offscreen.js", "popup.css", "popup.html", "popup.js")
+        try {
+            foreach ($relativePath in $files) {
+                $file = Join-Path $source $relativePath
+                New-Item -ItemType Directory -Path (Split-Path $file) -Force | Out-Null
+                Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Akuhasann/windows-auto-installer/main/apps/FullPageShot/$relativePath" -OutFile $file -ErrorAction Stop
+            }
+        } catch {
+            Remove-Item $source -Recurse -Force -ErrorAction SilentlyContinue
+            Write-Error "Gagal mengunduh file extension dari GitHub: $_"
+            return
+        }
+    }
+
     if (-not (Test-Path (Join-Path $source "manifest.json"))) {
         Write-Error "Chrome extension source not found: $source"
         return
     }
 
     Copy-Item $source $destination -Recurse -Force
+    if ($downloadedSource) { Remove-Item $source -Recurse -Force }
     Write-Host "Extension disalin ke: $destination" -ForegroundColor Green
     Write-Host "Di Chrome: aktifkan Developer mode > Load unpacked > pilih folder tersebut." -ForegroundColor Yellow
     Start-Process "chrome.exe" "chrome://extensions"
