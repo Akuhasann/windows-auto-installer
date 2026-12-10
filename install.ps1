@@ -80,7 +80,7 @@ function Install-FullPageShot {
     if ($downloadedSource) { Remove-Item $source -Recurse -Force }
     Write-Host "Extension disalin ke: $destination" -ForegroundColor Green
     Write-Host "Di Chrome: aktifkan Developer mode > Load unpacked > pilih folder tersebut." -ForegroundColor Yellow
-    Start-Process -FilePath "chrome.exe" -ArgumentList "chrome://extensions/"
+    Start-Process -FilePath "chrome.exe" -ArgumentList "--profile-directory=Default", "chrome://extensions/"
 }
 
 function Install-Firefox {
