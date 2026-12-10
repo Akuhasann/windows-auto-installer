@@ -571,7 +571,7 @@ do {
     Write-Host "  [0] Keluar" -ForegroundColor Green
     Write-Host ""
 
-    $choice = Read-Host "Pilih nomor [0-17]"
+    $choice = Read-Host "Pilih nomor [0-18]"
 
 switch ($choice) {
 
