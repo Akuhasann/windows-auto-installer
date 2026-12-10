@@ -391,6 +391,30 @@ function Run-OfficeModule {
     Read-Host "`nTekan Enter untuk kembali ke Menu Utama..."
     Show-MainMenu
 }
+function Run-MASActivation {
+    Clear-Host
+    Write-Host "===================================================" -ForegroundColor Cyan
+    Write-Host "        MICROSOFT ACTIVATION SCRIPTS (MAS)         " -ForegroundColor Cyan
+    Write-Host "===================================================" -ForegroundColor Cyan
+    Write-Host ""
+    Write-Host "[!] Pastikan PC terhubung ke Internet..." -ForegroundColor Yellow
+    Write-Host "[!] Jendela PowerShell baru akan terbuka (butuh Administrator)." -ForegroundColor Yellow
+    Write-Host ""
+
+    $cmd = "irm https://get.activated.win | iex"
+
+    try {
+        Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile","-ExecutionPolicy","Bypass","-Command",$cmd -Wait
+        Write-Host "[+] Jendela MAS sudah ditutup." -ForegroundColor Green
+    } catch {
+        Write-Host "[GAGAL] Gagal membuka MAS: $_" -ForegroundColor Red
+        Write-Host "Jika kamu menolak UAC, jalankan ulang lalu izinkan akses Administrator." -ForegroundColor Yellow
+    }
+
+    Read-Host "`nTekan Enter untuk kembali ke Menu Utama..."
+    return
+}
+
 function Install-Office2010 {
     <#
     .SYNOPSIS
@@ -484,11 +508,12 @@ do {
     Write-Host " [11] Matikan Hotspot        [12] Clear Sampah" -ForegroundColor Gray
     Write-Host " [13] Optimasi Servis        [14] Uninstall Edge" -ForegroundColor Gray
     Write-Host " [15] Aktivasi Windows       [16] Aktivasi Office" -ForegroundColor Gray
+    Write-Host " [17] MAS (Activated.win)" -ForegroundColor Gray
     Write-Host "--------------------------------------------------------------" -ForegroundColor DarkGray
     Write-Host "  [0] Keluar" -ForegroundColor Green
     Write-Host ""
 
-    $choice = Read-Host "Pilih nomor [0-16]"
+    $choice = Read-Host "Pilih nomor [0-17]"
 
 switch ($choice) {
 
@@ -529,6 +554,8 @@ switch ($choice) {
     "15" { Run-WindowsModule }
 
     "16" { Run-OfficeModule }
+
+    "17" { Run-MASActivation }
 
     "0" {
         Write-Host "Keluar dari installer..."
