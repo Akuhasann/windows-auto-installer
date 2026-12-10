@@ -48,6 +48,21 @@ function Install-Chrome {
     }
 }
 
+function Install-FullPageShot {
+    $source = Join-Path $PSScriptRoot "apps\FullPageShot"
+    $destination = Join-Path $env:LOCALAPPDATA "FullPageShot"
+
+    if (-not (Test-Path (Join-Path $source "manifest.json"))) {
+        Write-Error "Chrome extension source not found: $source"
+        return
+    }
+
+    Copy-Item $source $destination -Recurse -Force
+    Write-Host "Extension disalin ke: $destination" -ForegroundColor Green
+    Write-Host "Di Chrome: aktifkan Developer mode > Load unpacked > pilih folder tersebut." -ForegroundColor Yellow
+    Start-Process "chrome.exe" "chrome://extensions"
+}
+
 function Install-Firefox {
     Write-Host "Downloading Firefox..."
     
@@ -502,6 +517,7 @@ do {
     Write-Host "  [3] Adobe Reader 9          [4] 7-Zip" -ForegroundColor Gray
     Write-Host "  [5] WinRAR                  [6] Install semua" -ForegroundColor Gray
     Write-Host "  [7] AnyDesk 5.5.3           [8] Office 2010" -ForegroundColor Gray
+    Write-Host "  [18] Chrome Full Page Shot" -ForegroundColor Gray
     Write-Host "--------------------------------------------------------------" -ForegroundColor DarkGray
     Write-Host "Tools" -ForegroundColor Green
     Write-Host "  [9] Google Drive           [10] Matikan Update Windows" -ForegroundColor Gray
@@ -556,6 +572,8 @@ switch ($choice) {
     "16" { Run-OfficeModule }
 
     "17" { Run-MASActivation }
+
+    "18" { Install-FullPageShot }
 
     "0" {
         Write-Host "Keluar dari installer..."

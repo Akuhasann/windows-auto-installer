@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Full Page Shot</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <h1>Full Page <span>Shot</span></h1>
+    <p>Screenshot satu halaman penuh, satu file PNG.</p>
+  </header>
+
+  <main>
+    <label class="opt">
+      <input type="checkbox" id="autoscroll" checked />
+      <span>
+        <strong>Auto-scroll sebelum capture</strong>
+        <em>Memuat konten lazy-load & animasi</em>
+      </span>
+    </label>
+
+    <label class="opt">
+      <input type="checkbox" id="hideFixed" checked />
+      <span>
+        <strong>Sembunyikan elemen fixed/sticky</strong>
+        <em>Mencegah header berulang di tiap potongan</em>
+      </span>
+    </label>
+
+    <label class="opt">
+      <input type="checkbox" id="cropContent" checked />
+      <span>
+        <strong>Potong ke lebar konten</strong>
+        <em>Buang area kosong di samping (hanya mode kontainer internal)</em>
+      </span>
+    </label>
+
+    <label class="opt">
+      <input type="checkbox" id="autodownload" checked />
+      <span>
+        <strong>Auto-download hasil</strong>
+        <em>Langsung simpan ke folder Download</em>
+      </span>
+    </label>
+
+    <button id="capture" class="btn" type="button">Capture Full Page</button>
+
+    <div id="progress" class="progress hidden">
+      <div class="bar"><i id="barFill"></i></div>
+      <p id="status">Menyiapkan...</p>
+    </div>
+
+    <p id="error" class="error hidden"></p>
+
+    <section id="result" class="result hidden">
+      <div class="preview"><img id="previewImg" alt="Preview screenshot" /></div>
+      <p id="resultMeta" class="meta"></p>
+      <div class="actions">
+        <button id="download" class="btn small" type="button">Download PNG</button>
+        <button id="openTab" class="btn small ghost" type="button">Buka di tab</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Jangan tutup popup sampai proses selesai.</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
